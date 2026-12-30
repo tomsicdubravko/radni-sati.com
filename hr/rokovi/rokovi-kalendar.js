@@ -1,5 +1,5 @@
 /* Radni sati · kvačice Blagdani / Računovodstveni rokovi na kalendaru blagdana.
-   Podaci: /rokovi/rokovi-2026.js (window.RS_ROKOVI). Izbor kvačica pamti se u pregledniku. */
+   Podaci: /rokovi/rokovi-2026.js i rokovi-2027.js (window.RS_ROKOVI). Izbor kvačica pamti se u pregledniku. */
 (function () {
   var grid = document.getElementById('mjeseci');
   if (!grid) return;
@@ -104,7 +104,7 @@
       else b.removeAttribute('title');
     });
     var opis = document.getElementById('rk-opis');
-    if (S.rk && !R) { opis.innerHTML = '<b style="color:#fbbf24">Računovodstveni rokovi za ' + y + '. nisu učitani na ovoj stranici.</b> To ne znači da u toj godini nema obveza. Trenutačno su dostupni rokovi za 2026.'; }
+    if (S.rk && !R) { opis.innerHTML = '<b style="color:#fbbf24">Računovodstveni rokovi za ' + y + '. nisu učitani na ovoj stranici.</b> To ne znači da u toj godini nema obveza. Trenutačno su dostupni rokovi za 2026. i 2027.'; }
     else opis.textContent = 'Kliknite na datum u kalendaru za popis obveza toga dana.';
     if (zadnjiKlik) prikazi(zadnjiKlik); else panel.classList.remove('on');
   }
@@ -124,7 +124,7 @@
         (r.o !== r.d ? '<div><span class="m">Izvorni rok:</span> ' + fmt(r.o) + ' – pomaknuto na prvi radni dan</div>' : '') +
         (r.z ? '<div><span class="m">Napomena:</span> ' + esc(r.z) + '</div>' : '') +
         '<div class="izv">' + esc(r.p) + (r.pu ? ' <a href="' + esc(r.pu) + '" target="_blank" rel="noopener">Propis</a>' : '') + '</div>' +
-        '<div class="izv">Izvor roka: <a href="' + esc(r.iu) + '" target="_blank" rel="noopener">' + esc(r.iz) + '</a> · podaci ažurirani ' + esc(window.RS_ROKOVI_PROVJERA || '') + '</div>' +
+        '<div class="izv">Izvor roka: <a href="' + esc(r.iu) + '" target="_blank" rel="noopener">' + esc(r.iz) + '</a> · podaci ažurirani ' + esc((window.RS_ROKOVI_PROVJERE && window.RS_ROKOVI_PROVJERE[y]) || window.RS_ROKOVI_PROVJERA || '') + '</div>' +
         '</div>';
     });
     if (S.rk && !rokoviGodine(y)) {
